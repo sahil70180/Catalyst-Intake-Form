@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Intake Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="main.js"></script>
+  </head>
+
+  <body
+    class="min-h-screen flex justify-center bg-white sm:bg-gray-100 font-sans"
+  >
+    <div
+      class="w-full sm:max-w-3xl sm:rounded-2xl sm:shadow-lg sm:bg-white sm:p-8 p-0 bg-white sm:mt-10"
+    >
+      <header
+        class="mb-8 text-center p-4 sm:p-0 border-b border-gray-300 sm:border-none"
+      >
+        <img src="./Logo.png" alt="Milestone Moments" />
+        <h1
+          class="text-md sm:text-2xl font-bold text-[#00536a] inline-block pb-1 my-2"
+        >
+          Milestones Moments – Intake & Welcome Packet
+        </h1>
+        <p class="mt-2 text-gray-600 text-xs">
+          Welcome to Milestones Moments! We are honored that you have entrusted
+          us with your child’s care. Our mission is to provide compassionate,
+          evidence-based ABA services that support growth, independence, and
+          happiness for children and their families. Together, we will create
+          special Milestones Moments.
+        </p>
+
+        <h1
+          class="text-md sm:text-2xl font-bold text-[#00536a] inline-block pb-1 mt-4"
+        >
+          Program Overview & Philosophy
+        </h1>
+        <p class="mt-2 text-gray-600 text-xs">
+          Applied Behavior Analysis (ABA) is an evidence-based approach that
+          helps children develop skills and reduce challenging behaviors. Our
+          services include assessments, individualized treatment planning,
+          direct therapy, parent training, and collaboration with schools. Our
+          team consists of Board Certified Behavior Analysts (BCBAs), Registered
+          Behavior Technicians (RBTs), and Family Services Coordinators. Family
+          involvement is essential, and we encourage caregiver participation,
+          feedback, and collaboration.
+        </p>
+      </header>
+
+      <!-- Loader  -->
+      <div id="loaderOverlay" class="loader-overlay d-none">
+        <div class="loader-container">
+          <div class="spinner"></div>
+          <p>Loading, please wait...</p>
+        </div>
+      </div>
+
+      <!-- toast container  -->
+      <div id="toast-container"></div>
+
+      <div id="intakeForm" class="space-y-4 px-4 sm:px-0 mb-4">
+        <!-- Client & Family Info -->
+        <section class="border-b border-dashed border-gray-300 pb-2 sm:pb-6">
+          <h2
+            class="text-md sm:text-xl font-semibold border-b-2 border-[#00536a] inline-block text-[#00536a] mb-4"
+          >
+            Client & Family Information
+          </h2>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block font-medium text-gray-700 mb-1"
+                >Child’s Full Legal Name
+                <span class="text-red-500">*</span></label
+              >
+              <input
+                type="text"
+                name="child-name"
+                required
+                class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              />
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-medium text-gray-700 mb-1"
+                  >DOB <span class="text-red-500">*</span></label
+                >
+                <input
+                  type="date"
+                  name="child-dob"
+                  required
+                  class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div>
+                <label class="block font-medium text-gray-700 mb-1"
+                  >Gender <span class="text-red-500">*</span></label
+                >
+                <div class="flex gap-6">
+                  <label class="flex items-center gap-2 text-gray-700"
+                    ><input type="radio" name="gender" value="male" required />
+                    Male</label
+                  >
+                  <label class="flex items-center gap-2 text-gray-700"
+                    ><input type="radio" name="gender" value="female" />
+                    Female</label
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-medium text-gray-700 mb-1"
+                >Address</label
+              >
+              <input
+                type="text"
+                placeholder="Street Address"
+                class="w-full mb-2 border rounded-md p-2"
+              />
+              <input
+                type="text"
+                placeholder="Address Line 2"
+                class="w-full mb-2 border rounded-md p-2"
+              />
+              <div class="grid md:grid-cols-4 gap-2">
+                <input
+                  type="text"
+                  placeholder="City"
+                  class="border rounded-md p-2"
+                />
+                <input
+                  type="text"
+                  placeholder="State/Region"
+                  class="border rounded-md p-2"
+                />
+                <input
+                  type="text"
+                  placeholder="Postal Code"
+                  class="border rounded-md p-2"
+                />
+                <select class="border rounded-md p-2">
+                  <option>United States</option>
+                  <option>Canada</option>
+                </select>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-semibold text-gray-700 mt-6">
+              Parent/Guardian 1
+            </h3>
+            <div class="grid md:grid-cols-4 gap-3">
+              <input
+                type="text"
+                placeholder="Name"
+                class="border rounded-md p-2"
+              />
+              <input
+                type="text"
+                placeholder="Relationship"
+                class="border rounded-md p-2"
+              />
+              <input
+                type="tel"
+                placeholder="Phone"
+                class="border rounded-md p-2"
+              />
+              <input
+                type="email"
+                placeholder="Email *"
+                required
+                class="border rounded-md p-2"
+              />
+            </div>
+
+            <div class="mt-6">
+              <label
+                class="flex items-center gap-2 text-gray-700 font-medium cursor-pointer"
+              >
+                <input
+                  type="checkbox"
+                  id="showParent2"
+                  class="w-4 h-4 text-blue-600"
+                />
+                Parent/Guardian 2(Optional)?
+              </label>
+            </div>
+
+            <!-- === Hidden Parent/Guardian 2 === -->
+            <div
+              id="parent2-section"
+              class="hidden mt-4 transition-all duration-500 ease-in-out"
+            >
+              <h3 class="text-lg font-semibold text-gray-700 mt-4">
+                Parent/Guardian 2
+              </h3>
+              <div class="grid md:grid-cols-4 gap-3">
+                <input
+                  type="text"
+                  placeholder="Name"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+                <input
+                  type="text"
+                  placeholder="Relationship"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+                <input
+                  type="email"
+                  placeholder="Email"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Insurance Info -->
+        <section class="border-b border-dashed border-gray-300 pb-6">
+          <h2
+            class="text-md sm:text-xl font-semibold border-b-2 border-[#00536a] inline-block text-[#00536a] mb-4"
+          >
+            Insurance Information
+          </h2>
+
+          <h3 class="text-lg font-semibold text-gray-700 mb-2">
+            Primary Insurance
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <input
+              type="text"
+              placeholder="Insurance Plan"
+              class="border rounded-md p-2"
+            />
+            <input
+              type="text"
+              placeholder="Subscriber Name"
+              class="border rounded-md p-2"
+            />
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 mt-3">
+            <input
+              type="date"
+              placeholder="Subscriber DOB"
+              class="border rounded-md p-2"
+            />
+            <input
+              type="text"
+              placeholder="Policy Number"
+              class="border rounded-md p-2"
+            />
+            <input
+              type="text"
+              placeholder="Group Number"
+              class="border rounded-md p-2"
+            />
+          </div>
+
+          <div class="mt-6">
+            <label
+              class="flex items-center gap-2 text-gray-700 font-medium cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                id="showInsurance2"
+                class="w-4 h-4 text-blue-600"
+              />
+              Secondary Insurance (Optional)?
+            </label>
+          </div>
+
+          <!-- Secondary Insurance Section (hidden by default) -->
+          <div
+            id="insurance2-section"
+            class="hidden mt-4 transition-all duration-500 ease-in-out"
+          >
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">
+              Secondary Insurance
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                placeholder="Insurance Plan"
+                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+              />
+              <input
+                type="text"
+                placeholder="Subscriber Name"
+                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+              />
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4 mt-3">
+              <input
+                type="date"
+                placeholder="Subscriber DOB"
+                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+              />
+              <input
+                type="text"
+                placeholder="Policy Number"
+                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+              />
+              <input
+                type="text"
+                placeholder="Group Number"
+                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Document Section  -->
+        <section class="border-b border-dashed border-gray-300 pb-6">
+          <h2
+            class="text-md sm:text-xl font-semibold border-b-2 border-[#00536a] inline-block text-[#00536a] mb-4"
+          >
+            Document Information
+          </h2>
+          <div class="space-y-4">
+            <!-- Upload field template -->
+            <div>
+              <label class="block text-gray-700 font-medium mb-1"
+                >IEP (If applicable)</label
+              >
+              <input
+                type="file"
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="file-input w-full border rounded-md text-gray-700 p-1"
+                data-field="IEP"
+              />
+              <p class="text-xs text-gray-500 mt-1">
+                Max 5 files, each ≤ 20 MB
+              </p>
+              <p class="text-red-500 text-sm hidden"></p>
+              <div class="preview-area flex flex-wrap gap-2 mt-2"></div>
+            </div>
+
+            <div>
+              <label class="block text-gray-700 font-medium mb-1"
+                >Diagnostic Report <span class="text-red-500">*</span></label
+              >
+              <input
+                type="file"
+                multiple
+                required
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="file-input w-full border rounded-md text-gray-700 p-1"
+                data-field="Diagnostic Report"
+              />
+              <p class="text-xs text-gray-500 mt-1">
+                Max 5 files, each ≤ 20 MB
+              </p>
+              <p class="text-red-500 text-sm hidden"></p>
+              <div class="preview-area flex flex-wrap gap-2 mt-2"></div>
+            </div>
+
+            <div>
+              <label class="block text-gray-700 font-medium mb-1"
+                >Insurance Card Front <span class="text-red-500">*</span></label
+              >
+              <input
+                type="file"
+                multiple
+                required
+                accept=".pdf,.jpg,.jpeg,.png"
+                class="file-input w-full border rounded-md text-gray-700 p-1"
+                data-field="Insurance Card Front"
+              />
+              <p class="text-xs text-gray-500 mt-1">
+                Max 5 files, each ≤ 20 MB
+              </p>
+              <p class="text-red-500 text-sm hidden"></p>
+              <div class="preview-area flex flex-wrap gap-2 mt-2"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Add Entry Section -->
+        <section>
+          <h2
+            class="text-md sm:text-xl font-semibold border-b-2 border-[#00536a] inline-block text-[#00536a] mb-4"
+          >
+            Service Location & Environment
+          </h2>
+          <div class="flex flex-wrap gap-4" id="serviceCards">
+            <div
+              class="bg-gray-50 border border-gray-200 rounded-md flex items-center justify-center text-gray-600 cursor-pointer hover:bg-gray-100 transition w-full md:w-[48%] h-40"
+              id="addServiceBtn"
+              onclick="openModal()"
+            >
+              <span class="text-lg">➕ Add Entry</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Acknowledgement and Signature  -->
+        <section>
+          <div class="mt-6">
+            <label
+              class="flex items-center gap-2 text-gray-700 font-medium cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                id="achnowledgement"
+                class="w-4 h-4 text-blue-600"
+              />
+              I confirm that the information provided above is accurate to the
+              best of my knowledge.
+            </label>
+          </div>
+
+          <div class="mt-6" style="position: relative">
+            <label class="block font-medium text-gray-700">Signature</label>
+            <canvas id="signature-pad"></canvas>
+
+            <!-- Small clear (X) button -->
+            <button
+              type="button"
+              id="clear"
+              class="clear"
+              onclick="clearSignaturePad()"
+              title="Clear signature"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="mt-6">
+            <label class="block font-medium text-gray-700"
+              >Date <span class="text-red-500">*</span></label
+            >
+            <input
+              type="date"
+              name="Signature-date"
+              required
+              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2"
+            />
+          </div>
+
+          <div class="mt-6">
+            <label class="block font-medium text-gray-700"
+              >How did you hear about Milestones Moments?</label
+            >
+            <input
+              type="text"
+              name="lead_source"
+              required
+              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2"
+            />
+          </div>
+        </section>
+
+        <div class="flex justify-center mt-8">
+          <button
+            type="submit"
+            onclick="handleFormSubmit()"
+            class="min-w-[250px] mt-8 px-8 py-3 bg-[#da8026] text-white text-lg font-semibold rounded-md hover:bg-[#da8028] transition-all duration-200 transform hover:-translate-y-1 shadow-md"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div
+        id="serviceModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+      >
+        <div
+          class="bg-white w-11/12 md:w-1/2 p-6 rounded-lg shadow-lg relative"
+        >
+          <button
+            class="absolute top-2 right-3 text-gray-600 text-2xl leading-none"
+            onclick="closeModal()"
+          >
+            &times;
+          </button>
+
+          <h2 id="modalTitle" class="text-xl font-semibold text-gray-700 mb-4">
+            Add Service Location
+          </h2>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block font-medium text-gray-700 mb-1">
+                Location
+              </label>
+              <select
+                id="location"
+                class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+              >
+                <option value="">Select a location</option>
+                <option>Home</option>
+                <option>School</option>
+                <option>Daycare</option>
+                <option>Clinic</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-medium text-gray-700 mb-1">
+                Day of Week
+              </label>
+              <select
+                id="dayOfWeek"
+                class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+              >
+                <option value="">Select a day</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block font-medium text-gray-700 mb-1"
+                  >Start Time</label
+                >
+                <input
+                  type="time"
+                  id="startTime"
+                  class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div>
+                <label class="block font-medium text-gray-700 mb-1"
+                  >End Time</label
+                >
+                <input
+                  type="time"
+                  id="endTime"
+                  class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center mt-5">
+            <button
+              onclick="saveServiceCard()"
+              id="saveBtn"
+              class="bg-[#da8026] text-white px-6 py-2 rounded-md hover:bg-[#da8028] font-medium"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script>
+      const canvas = document.getElementById("signature-pad");
+      window.signaturePad = new SignaturePad(canvas, {
+        backgroundColor: "rgb(255,255,255)",
+        penColor: "rgb(0,0,0)",
+      });
+
+      function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+        window.signaturePad.clear();
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+    </script>
+  </body>
+</html>

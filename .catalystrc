@@ -1,0 +1,30 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "54390000000013001",
+      "name": "Intake-Form",
+      "domain": {
+        "id": "10110030167",
+        "name": "intake-form-905554004.development"
+      },
+      "timezone": "America/New_York",
+      "env": [
+        {
+          "idx": 1,
+          "id": "905554004",
+          "name": "Development",
+          "type": 3
+        }
+      ]
+    }
+  ]
+}
