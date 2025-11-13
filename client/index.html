@@ -8,6 +8,13 @@
     <link rel="stylesheet" type="text/css" media="screen" href="main.css" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="main.js"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
   </head>
 
   <body
@@ -81,6 +88,7 @@
                 name="child-name"
                 required
                 class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 focus:outline-none"
+                id="child_full_name"
               />
             </div>
 
@@ -94,6 +102,7 @@
                   name="child-dob"
                   required
                   class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+                  id="DOB"
                 />
               </div>
               <div>
@@ -121,29 +130,34 @@
                 type="text"
                 placeholder="Street Address"
                 class="w-full mb-2 border rounded-md p-2"
+                id="address_line_1"
               />
               <input
                 type="text"
                 placeholder="Address Line 2"
                 class="w-full mb-2 border rounded-md p-2"
+                id="address_line_2"
               />
               <div class="grid md:grid-cols-4 gap-2">
                 <input
                   type="text"
                   placeholder="City"
+                  id="city"
                   class="border rounded-md p-2"
                 />
                 <input
                   type="text"
+                  id="state"
                   placeholder="State/Region"
                   class="border rounded-md p-2"
                 />
                 <input
                   type="text"
+                  id="postal_code"
                   placeholder="Postal Code"
                   class="border rounded-md p-2"
                 />
-                <select class="border rounded-md p-2">
+                <select class="border rounded-md p-2" id="country">
                   <option>United States</option>
                   <option>Canada</option>
                 </select>
@@ -153,28 +167,74 @@
             <h3 class="text-lg font-semibold text-gray-700 mt-6">
               Parent/Guardian 1
             </h3>
-            <div class="grid md:grid-cols-4 gap-3">
+            <!-- <div class="grid md:grid-cols-4 gap-3">
               <input
                 type="text"
                 placeholder="Name"
+                id="parent_1_name"
                 class="border rounded-md p-2"
               />
+
               <input
                 type="text"
                 placeholder="Relationship"
+                id="parent_1_relation"
                 class="border rounded-md p-2"
               />
+
               <input
                 type="tel"
                 placeholder="Phone"
+                id="parent_1_phone"
                 class="border rounded-md p-2"
               />
+
               <input
                 type="email"
                 placeholder="Email *"
+                id="parent_1_email"
                 required
                 class="border rounded-md p-2"
               />
+            </div> -->
+
+            <div class="grid md:grid-cols-4 gap-3">
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  placeholder="Name"
+                  id="parent_1_name"
+                  class="border rounded-md p-2"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  placeholder="Relationship"
+                  id="parent_1_relation"
+                  class="border rounded-md p-2"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="tel"
+                  placeholder="Phone"
+                  id="parent_1_phone"
+                  class="border rounded-md p-2"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="email"
+                  placeholder="Email *"
+                  id="parent_1_email"
+                  required
+                  class="border rounded-md p-2"
+                />
+              </div>
             </div>
 
             <div class="mt-6">
@@ -184,9 +244,10 @@
                 <input
                   type="checkbox"
                   id="showParent2"
+                  name="parent_guardian_2"
                   class="w-4 h-4 text-blue-600"
                 />
-                Parent/Guardian 2(Optional)?
+                Parent/Guardian 2?
               </label>
             </div>
 
@@ -199,26 +260,41 @@
                 Parent/Guardian 2
               </h3>
               <div class="grid md:grid-cols-4 gap-3">
-                <input
-                  type="text"
-                  placeholder="Name"
-                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-                />
-                <input
-                  type="text"
-                  placeholder="Relationship"
-                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone"
-                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-                />
-                <input
-                  type="email"
-                  placeholder="Email"
-                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-                />
+                <div class="flex flex-col">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    id="parent_2_name"
+                    class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                  />
+                </div>
+
+                <div class="flex flex-col">
+                  <input
+                    type="text"
+                    placeholder="Relationship"
+                    id="parent_2_relation"
+                    class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                  />
+                </div>
+
+                <div class="flex flex-col">
+                  <input
+                    type="tel"
+                    placeholder="Phone"
+                    id="parent_2_phone"
+                    class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                  />
+                </div>
+
+                <div class="flex flex-col">
+                  <input
+                    type="email"
+                    placeholder="Email"
+                    id="parent_2_email"
+                    class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -235,35 +311,54 @@
           <h3 class="text-lg font-semibold text-gray-700 mb-2">
             Primary Insurance
           </h3>
+
           <div class="grid md:grid-cols-2 gap-4">
-            <input
-              type="text"
-              placeholder="Insurance Plan"
-              class="border rounded-md p-2"
-            />
-            <input
-              type="text"
-              placeholder="Subscriber Name"
-              class="border rounded-md p-2"
-            />
+            <div class="flex flex-col">
+              <input
+                type="text"
+                placeholder="Insurance Plan"
+                id="insurance_plan"
+                class="border rounded-md p-2"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <input
+                type="text"
+                placeholder="Subscriber Name"
+                id="subscriber_name"
+                class="border rounded-md p-2"
+              />
+            </div>
           </div>
 
           <div class="grid md:grid-cols-3 gap-4 mt-3">
-            <input
-              type="date"
-              placeholder="Subscriber DOB"
-              class="border rounded-md p-2"
-            />
-            <input
-              type="text"
-              placeholder="Policy Number"
-              class="border rounded-md p-2"
-            />
-            <input
-              type="text"
-              placeholder="Group Number"
-              class="border rounded-md p-2"
-            />
+            <div class="flex flex-col">
+              <input
+                type="date"
+                placeholder="Subscriber DOB"
+                id="subscriber_dob"
+                class="border rounded-md p-2"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <input
+                type="text"
+                placeholder="Policy Number"
+                id="policy_number"
+                class="border rounded-md p-2"
+              />
+            </div>
+
+            <div class="flex flex-col">
+              <input
+                type="text"
+                placeholder="Group Number"
+                id="group_number"
+                class="border rounded-md p-2"
+              />
+            </div>
           </div>
 
           <div class="mt-6">
@@ -273,9 +368,10 @@
               <input
                 type="checkbox"
                 id="showInsurance2"
+                name="secondary_insurance"
                 class="w-4 h-4 text-blue-600"
               />
-              Secondary Insurance (Optional)?
+              Secondary Insurance?
             </label>
           </div>
 
@@ -288,34 +384,52 @@
               Secondary Insurance
             </h3>
             <div class="grid md:grid-cols-2 gap-4">
-              <input
-                type="text"
-                placeholder="Insurance Plan"
-                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-              />
-              <input
-                type="text"
-                placeholder="Subscriber Name"
-                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-              />
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  id="secondary_insurance_plan"
+                  placeholder="Insurance Plan"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  id="secondary_subscriber_name"
+                  placeholder="Subscriber Name"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
             </div>
 
             <div class="grid md:grid-cols-3 gap-4 mt-3">
-              <input
-                type="date"
-                placeholder="Subscriber DOB"
-                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-              />
-              <input
-                type="text"
-                placeholder="Policy Number"
-                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-              />
-              <input
-                type="text"
-                placeholder="Group Number"
-                class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
-              />
+              <div class="flex flex-col">
+                <input
+                  type="date"
+                  id="secondary_dob"
+                  placeholder="Subscriber DOB"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  id="secondary_policy_number"
+                  placeholder="Policy Number"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+
+              <div class="flex flex-col">
+                <input
+                  type="text"
+                  id="secondary_group_number"
+                  placeholder="Group Number"
+                  class="border border-gray-400 rounded-md p-2 w-full focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -353,10 +467,11 @@
               >
               <input
                 type="file"
+                id="diagnostic_report"
                 multiple
                 required
                 accept=".pdf,.jpg,.jpeg,.png"
-                class="file-input w-full border rounded-md text-gray-700 p-1"
+                class="file-input required-file_input w-full border rounded-md text-gray-700 p-1"
                 data-field="Diagnostic Report"
               />
               <p class="text-xs text-gray-500 mt-1">
@@ -372,10 +487,11 @@
               >
               <input
                 type="file"
+                id="insurance_card_front"
                 multiple
                 required
                 accept=".pdf,.jpg,.jpeg,.png"
-                class="file-input w-full border rounded-md text-gray-700 p-1"
+                class="file-input required-file_input w-full border rounded-md text-gray-700 p-1"
                 data-field="Insurance Card Front"
               />
               <p class="text-xs text-gray-500 mt-1">
@@ -408,21 +524,40 @@
         <!-- Acknowledgement and Signature  -->
         <section>
           <div class="mt-6">
+            <label class="block font-medium text-gray-700"
+              >How did you hear about Milestones Moments?</label
+            >
+            <input
+              type="text"
+              name="lead_source"
+              id="lead_source"
+              required
+              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2"
+            />
+          </div>
+
+          <div class="mt-6">
             <label
               class="flex items-center gap-2 text-gray-700 font-medium cursor-pointer"
             >
               <input
                 type="checkbox"
-                id="achnowledgement"
+                id="acknowledgement"
                 class="w-4 h-4 text-blue-600"
               />
               I confirm that the information provided above is accurate to the
               best of my knowledge.
             </label>
+            <p
+              id="acknowledgement-error"
+              class="text-red-500 text-sm mt-1 hidden"
+            ></p>
           </div>
 
           <div class="mt-6" style="position: relative">
-            <label class="block font-medium text-gray-700">Signature</label>
+            <label class="block font-medium text-gray-700"
+              >Signature <span class="text-red-500">*</span></label
+            >
             <canvas id="signature-pad"></canvas>
 
             <!-- Small clear (X) button -->
@@ -436,29 +571,14 @@
               ✕
             </button>
           </div>
-
           <div class="mt-6">
-            <label class="block font-medium text-gray-700"
-              >Date <span class="text-red-500">*</span></label
-            >
-            <input
-              type="date"
-              name="Signature-date"
-              required
-              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2"
-            />
-          </div>
-
-          <div class="mt-6">
-            <label class="block font-medium text-gray-700"
-              >How did you hear about Milestones Moments?</label
-            >
-            <input
-              type="text"
-              name="lead_source"
-              required
-              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2"
-            />
+            <label class="block font-medium text-gray-700">
+              Date <span class="text-red-500">*</span>
+            </label>
+            <div
+              id="currentDate"
+              class="w-full border rounded-md p-2 focus:ring-2 focus:ring-blue-400 mt-2 text-gray-800"
+            ></div>
           </div>
         </section>
 
@@ -515,16 +635,14 @@
               </label>
               <select
                 id="dayOfWeek"
-                class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+                class="js-example-basic-multiple"
+                name="dayOfWeek[]"
+                multiple="multiple"
               >
-                <option value="">Select a day</option>
                 <option>Monday</option>
                 <option>Tuesday</option>
                 <option>Wednesday</option>
                 <option>Thursday</option>
-                <option>Friday</option>
-                <option>Saturday</option>
-                <option>Sunday</option>
               </select>
             </div>
 
@@ -533,21 +651,26 @@
                 <label class="block font-medium text-gray-700 mb-1"
                   >Start Time</label
                 >
-                <input
-                  type="time"
+
+                <select
                   id="startTime"
+                  name="startTime"
                   class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
-                />
+                >
+                  <option value="">Select Slot</option>
+                </select>
               </div>
               <div>
                 <label class="block font-medium text-gray-700 mb-1"
                   >End Time</label
                 >
-                <input
-                  type="time"
+                <select
                   id="endTime"
+                  name="endTime"
                   class="w-full border border-gray-400 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
-                />
+                >
+                  <option value="">Select Slot</option>
+                </select>
               </div>
             </div>
           </div>

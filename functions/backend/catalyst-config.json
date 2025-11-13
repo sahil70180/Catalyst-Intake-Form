@@ -1,11 +1,16 @@
 {
-	"deployment": {
-		"name": "backend",
-		"stack": "node20",
-		"type": "advancedio",
-		"env_variables": {}
-	},
-	"execution": {
-		"main": "index.js"
-	}
+  "deployment": {
+    "name": "backend",
+    "stack": "node20",
+    "type": "advancedio",
+    "env_variables": {
+      "Z_CLIENT_ID": "1000.TQWFVG7EHPL8BTE37N5GQUH64RINRU",
+      "Z_CLIENT_SECRET": "b39d9d8c3aeec928f11801841f505df9767ee6dc2b",
+      "Z_REFRESH_TOKEN": "1000.b5c5c6af4da568c65f834586d54a4e39.bd235bd17cf62686610e0807de649b85",
+      "Z_TOKEN_DOMAIN": "https://accounts.zoho.com"
+    }
+  },
+  "execution": {
+    "main": "index.js"
+  }
 }
